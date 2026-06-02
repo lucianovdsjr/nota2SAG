@@ -1,58 +1,98 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Sistema de Otimização de Lucro</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Otimização</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 <body>
 
-<header>
-    <h1>Sistema de Otimização de Lucro</h1>
-</header>
+<div class="sidebar">
 
-<div class="container">
+    <h2>🍕 PizzaMax</h2>
 
-    <div class="card">
-        <h2>Estoque Disponível</h2>
+    <ul>
+        <li>📦 Estoque</li>
+        <li>📈 Modelo</li>
+        <li>💰 Resultado</li>
+    </ul>
 
-        <label>Massa (kg)</label>
-        <input type="number" id="massa" value="10">
+</div>
 
-        <label>Queijo (kg)</label>
-        <input type="number" id="queijo" value="5">
+<div class="main">
 
-        <label>Molho (kg)</label>
-        <input type="number" id="molho" value="4">
+    <header>
+        <h1>Sistema Inteligente de Otimização</h1>
+    </header>
 
-        <label>Calabresa (kg)</label>
-        <input type="number" id="calabresa" value="2">
+    <section class="cards">
 
-        <button onclick="calcular()">
-            Calcular Otimização
-        </button>
-    </div>
+        <div class="card">
 
-    <div class="card">
-        <h2>Modelo Matemático</h2>
+            <h3>Estoque</h3>
 
-        <h3>Max Z = 20x + 25y</h3>
+            <input type="number" id="massa" value="10" placeholder="Massa">
 
-        <ul>
-            <li>0.5x + 0.5y ≤ Massa</li>
-            <li>0.3x + 0.2y ≤ Queijo</li>
-            <li>0.2x + 0.2y ≤ Molho</li>
-            <li>0.15y ≤ Calabresa</li>
-        </ul>
-    </div>
+            <input type="number" id="queijo" value="5" placeholder="Queijo">
 
-    <div class="card resultado" id="resultado">
-        <h2>Resultado</h2>
-        <p>Clique em "Calcular Otimização".</p>
-    </div>
+            <input type="number" id="molho" value="4" placeholder="Molho">
+
+            <input type="number" id="calabresa" value="2" placeholder="Calabresa">
+
+            <button onclick="calcular()">
+                Calcular
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Modelo Matemático</h3>
+
+            <p><strong>Max Z = 20x + 25y</strong></p>
+
+            <p>0.5x + 0.5y ≤ Massa</p>
+
+            <p>0.3x + 0.2y ≤ Queijo</p>
+
+            <p>0.2x + 0.2y ≤ Molho</p>
+
+            <p>0.15y ≤ Calabresa</p>
+
+        </div>
+
+    </section>
+
+    <section class="resultado">
+
+        <div class="card">
+
+            <h3>Resultado Ótimo</h3>
+
+            <div id="resultado">
+
+                Clique em calcular.
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <canvas id="grafico"></canvas>
+
+        </div>
+
+    </section>
 
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
