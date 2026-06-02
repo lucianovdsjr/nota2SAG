@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Otimização de Lucro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Otimização de Lucro</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Estoque Disponível</h2>
+
+        <label>Massa (kg)</label>
+        <input type="number" id="massa" value="10">
+
+        <label>Queijo (kg)</label>
+        <input type="number" id="queijo" value="5">
+
+        <label>Molho (kg)</label>
+        <input type="number" id="molho" value="4">
+
+        <label>Calabresa (kg)</label>
+        <input type="number" id="calabresa" value="2">
+
+        <button onclick="calcular()">
+            Calcular Otimização
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Modelo Matemático</h2>
+
+        <h3>Max Z = 20x + 25y</h3>
+
+        <ul>
+            <li>0.5x + 0.5y ≤ Massa</li>
+            <li>0.3x + 0.2y ≤ Queijo</li>
+            <li>0.2x + 0.2y ≤ Molho</li>
+            <li>0.15y ≤ Calabresa</li>
+        </ul>
+    </div>
+
+    <div class="card resultado" id="resultado">
+        <h2>Resultado</h2>
+        <p>Clique em "Calcular Otimização".</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
